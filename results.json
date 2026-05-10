@@ -1,46 +1,128 @@
-{
-  "project": "tp9-kafka",
-  "generatedAt": "2026-05-10T22:21:00+01:00",
-  "kafka": {
-    "broker": "localhost:9092",
-    "topic": "test-topic",
-    "status": "running",
-    "port9092Reachable": true
-  },
-  "node": {
-    "producerSyntax": "passed",
-    "producerSmokeTest": "passed",
-    "producerMessagesObserved": 9,
-    "consumerSyntax": "passed",
-    "apiSyntax": "passed",
-    "dependenciesInstalled": [
-      "kafkajs",
-      "express",
-      "pg",
-      "dotenv"
-    ]
-  },
-  "postgresql": {
-    "configured": true,
-    "table": "kafka_messages",
-    "schemaFile": "schema.sql",
-    "initCommand": "npm run init-db",
-    "status": "blocked",
-    "reason": "No PostgreSQL server accepted connections on localhost:5432 during verification."
-  },
-  "api": {
-    "endpoints": [
-      "GET /messages",
-      "GET /messages/:id"
-    ],
-    "status": "implemented",
-    "runtimeVerification": "blocked until PostgreSQL is running"
-  },
-  "completeFlow": {
-    "producer": "implemented",
-    "consumerDatabaseInsert": "implemented",
-    "apiRetrieval": "implemented",
-    "verifiedEndToEnd": false,
-    "blocker": "PostgreSQL is not running or not installed on localhost:5432."
-  }
+﻿{
+    "project":  "tp9-kafka",
+    "generatedAt":  "2026-05-10T22:41:39.9726643+01:00",
+    "kafka":  {
+                  "broker":  "localhost:9092",
+                  "topic":  "test-topic",
+                  "status":  "verified",
+                  "port9092Reachable":  true
+              },
+    "postgresql":  {
+                       "version":  "PostgreSQL 18.3",
+                       "host":  "localhost",
+                       "port":  5432,
+                       "database":  "tp9_kafka",
+                       "table":  "kafka_messages",
+                       "status":  "verified",
+                       "rowCount":  30
+                   },
+    "node":  {
+                 "producer":  "verified",
+                 "consumer":  "verified",
+                 "api":  "verified",
+                 "syntaxChecks":  "passed",
+                 "dependenciesInstalled":  [
+                                               "kafkajs",
+                                               "express",
+                                               "pg",
+                                               "dotenv"
+                                           ]
+             },
+    "apiResults":  {
+                       "getMessages":  {
+                                           "endpoint":  "GET /messages",
+                                           "status":  "passed",
+                                           "count":  30,
+                                           "sample":  [
+                                                          {
+                                                              "id":  "30",
+                                                              "topic":  "test-topic",
+                                                              "partition":  0,
+                                                              "offset":  "29",
+                                                              "key":  "sensor-01",
+                                                              "payload":  {
+                                                                              "deviceId":  "sensor-01",
+                                                                              "createdAt":  "2026-05-10T21:40:06.223Z",
+                                                                              "temperature":  27.35
+                                                                          },
+                                                              "createdAt":  "2026-05-10T21:40:06.231Z"
+                                                          },
+                                                          {
+                                                              "id":  "29",
+                                                              "topic":  "test-topic",
+                                                              "partition":  0,
+                                                              "offset":  "28",
+                                                              "key":  "sensor-01",
+                                                              "payload":  {
+                                                                              "deviceId":  "sensor-01",
+                                                                              "createdAt":  "2026-05-10T21:40:05.213Z",
+                                                                              "temperature":  21.18
+                                                                          },
+                                                              "createdAt":  "2026-05-10T21:40:05.219Z"
+                                                          },
+                                                          {
+                                                              "id":  "28",
+                                                              "topic":  "test-topic",
+                                                              "partition":  0,
+                                                              "offset":  "27",
+                                                              "key":  "sensor-01",
+                                                              "payload":  {
+                                                                              "deviceId":  "sensor-01",
+                                                                              "createdAt":  "2026-05-10T21:40:04.206Z",
+                                                                              "temperature":  20.34
+                                                                          },
+                                                              "createdAt":  "2026-05-10T21:40:04.210Z"
+                                                          },
+                                                          {
+                                                              "id":  "27",
+                                                              "topic":  "test-topic",
+                                                              "partition":  0,
+                                                              "offset":  "26",
+                                                              "key":  "sensor-01",
+                                                              "payload":  {
+                                                                              "deviceId":  "sensor-01",
+                                                                              "createdAt":  "2026-05-10T21:40:03.199Z",
+                                                                              "temperature":  24.59
+                                                                          },
+                                                              "createdAt":  "2026-05-10T21:40:03.205Z"
+                                                          },
+                                                          {
+                                                              "id":  "26",
+                                                              "topic":  "test-topic",
+                                                              "partition":  0,
+                                                              "offset":  "25",
+                                                              "key":  "sensor-01",
+                                                              "payload":  {
+                                                                              "deviceId":  "sensor-01",
+                                                                              "createdAt":  "2026-05-10T21:40:02.184Z",
+                                                                              "temperature":  25.27
+                                                                          },
+                                                              "createdAt":  "2026-05-10T21:40:02.187Z"
+                                                          }
+                                                      ]
+                                       },
+                       "getMessageById":  {
+                                              "endpoint":  "GET /messages/30",
+                                              "status":  "passed",
+                                              "sample":  {
+                                                             "id":  "30",
+                                                             "topic":  "test-topic",
+                                                             "partition":  0,
+                                                             "offset":  "29",
+                                                             "key":  "sensor-01",
+                                                             "payload":  {
+                                                                             "deviceId":  "sensor-01",
+                                                                             "createdAt":  "2026-05-10T21:40:06.223Z",
+                                                                             "temperature":  27.35
+                                                                         },
+                                                             "createdAt":  "2026-05-10T21:40:06.231Z"
+                                                         }
+                                          }
+                   },
+    "completeFlow":  {
+                         "producerToKafka":  true,
+                         "consumerToPostgresql":  true,
+                         "apiRetrieval":  true,
+                         "verifiedEndToEnd":  true
+                     }
 }
