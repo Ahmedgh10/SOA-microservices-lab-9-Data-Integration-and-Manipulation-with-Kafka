@@ -1,0 +1,25 @@
+{
+  "name": "tp9-kafka",
+  "version": "1.0.0",
+  "description": "",
+  "main": "producer.js",
+  "scripts": {
+    "producer": "node producer.js",
+    "consumer": "node consumer.js",
+    "api": "node server.js",
+    "init-db": "node init-db.js",
+    "start:producer": "node producer.js",
+    "start:consumer": "node consumer.js",
+    "start:api": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.20.0"
+  }
+}

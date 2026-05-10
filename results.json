@@ -1,0 +1,46 @@
+{
+  "project": "tp9-kafka",
+  "generatedAt": "2026-05-10T22:21:00+01:00",
+  "kafka": {
+    "broker": "localhost:9092",
+    "topic": "test-topic",
+    "status": "running",
+    "port9092Reachable": true
+  },
+  "node": {
+    "producerSyntax": "passed",
+    "producerSmokeTest": "passed",
+    "producerMessagesObserved": 9,
+    "consumerSyntax": "passed",
+    "apiSyntax": "passed",
+    "dependenciesInstalled": [
+      "kafkajs",
+      "express",
+      "pg",
+      "dotenv"
+    ]
+  },
+  "postgresql": {
+    "configured": true,
+    "table": "kafka_messages",
+    "schemaFile": "schema.sql",
+    "initCommand": "npm run init-db",
+    "status": "blocked",
+    "reason": "No PostgreSQL server accepted connections on localhost:5432 during verification."
+  },
+  "api": {
+    "endpoints": [
+      "GET /messages",
+      "GET /messages/:id"
+    ],
+    "status": "implemented",
+    "runtimeVerification": "blocked until PostgreSQL is running"
+  },
+  "completeFlow": {
+    "producer": "implemented",
+    "consumerDatabaseInsert": "implemented",
+    "apiRetrieval": "implemented",
+    "verifiedEndToEnd": false,
+    "blocker": "PostgreSQL is not running or not installed on localhost:5432."
+  }
+}
